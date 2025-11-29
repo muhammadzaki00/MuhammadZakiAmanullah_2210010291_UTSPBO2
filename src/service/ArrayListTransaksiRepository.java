@@ -1,16 +1,13 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package service;
 
 import java.util.ArrayList;
 import java.util.List;
 import model.Transaksi;
+import model.JenisTransaksi;
 
-public class ArrayListTransaksiRepository extends TransaksiRepository {
-     private List<Transaksi> data = new ArrayList<>();
+public class ArrayListTransaksiRepository implements TransaksiRepository {
+
+    private List<Transaksi> data = new ArrayList<>();
 
     @Override
     public void tambah(Transaksi t) {
@@ -18,7 +15,7 @@ public class ArrayListTransaksiRepository extends TransaksiRepository {
     }
 
     @Override
-    public void update(int index, Transaksi tBaru) {
+    public void edit(int index, Transaksi tBaru) {
         data.set(index, tBaru);
     }
 
@@ -30,5 +27,26 @@ public class ArrayListTransaksiRepository extends TransaksiRepository {
     @Override
     public List<Transaksi> getSemua() {
         return data;
+    }
+
+    @Override
+    public double getTotalPemasukan() {
+        return data.stream()
+            .filter(t -> t.getJenis() == JenisTransaksi.PEMASUKAN)
+            .mapToDouble(Transaksi::getJumlah)
+            .sum();
+    }
+
+    @Override
+    public double getTotalPengeluaran() {
+        return data.stream()
+            .filter(t -> t.getJenis() == JenisTransaksi.PENGELUARAN)
+            .mapToDouble(Transaksi::getJumlah)
+            .sum();
+    }
+
+    @Override
+    public double getSaldo() {
+        return getTotalPemasukan() - getTotalPengeluaran();
     }
 }

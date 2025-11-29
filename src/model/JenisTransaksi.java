@@ -9,7 +9,7 @@ package model;
  *
  * @author lenovo
  */
-public class JenisTransaksi {
+public enum JenisTransaksi {
     PEMASUKAN,
     PENGELUARAN
 }
